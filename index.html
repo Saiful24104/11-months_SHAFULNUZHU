@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuzhu & Me — A Love in Progress</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hero-bg: #4a3b32; /* Deep, warm cinematic brown */
+            --timeline-bg: #fdfcf8; /* Soft off-white */
+            --accent-gold: #d4a373;
+            --text-dark: #333333;
+            --text-light: #fdfcf8;
+            --card-front: #ffffff;
+            --card-back: #faf4e8; /* Very soft warm cream for the back of the cards */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--timeline-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .chapter-date {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background-color: var(--hero-bg);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .hero-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-gold);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid var(--text-light);
+            width: 0;
+            /* Typewriter animation */
+            animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
+            animation-delay: 0.5s;
+        }
+
+        .subtitle-container {
+            opacity: 0;
+            animation: fadeIn 2s ease-in forwards;
+            animation-delay: 3.5s; /* Waits for typing to finish */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #d4a373;
+            margin-bottom: 15px;
+        }
+
+        .heart-bounce {
+            font-size: 1.5rem;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Audio Button Styling */
+        .music-btn {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            background: var(--accent-gold);
+            color: var(--hero-bg);
+            box-shadow: 0 0 15px rgba(212, 163, 115, 0.4);
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 40px;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            color: var(--accent-gold);
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--text-light); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background-color: var(--timeline-bg);
+        }
+
+        .timeline-header h2 {
+            font-size: 2.8rem;
+            color: var(--hero-bg);
+            margin-bottom: 10px;
+        }
+
+        .timeline-header p {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0 100px;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #e0d5c1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .chapter {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .chapter::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--timeline-bg);
+            border: 3px solid var(--accent-gold);
+            top: 110px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -8px; }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 220px;
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-front {
+            background-color: var(--card-front);
+            border: 1px solid #f0e9df;
+        }
+
+        .chapter-date {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .card-front p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .card-back {
+            background-color: var(--card-back);
+            transform: rotateY(180deg);
+            align-items: center;
+            text-align: center;
+            border: 1px solid #e8decb;
+        }
+
+        .card-back h3 {
+            font-size: 1.2rem;
+            color: var(--hero-bg);
+            margin-bottom: 12px;
+        }
+
+        .card-back p {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .hero-img { width: 120px; height: 120px; }
+            .hero h1 { font-size: 2.2rem; border-right: none; white-space: normal; animation: none; width: auto; opacity: 0; animation: fadeIn 2s ease-in forwards; animation-delay: 0.5s; }
+            .timeline::after { left: 31px; }
+            .chapter { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .chapter::after { left: 23px; top: 110px; }
+            .left, .right { left: 0; }
+            .flip-card { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="mylove.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hero">
+        <img src="us.png" alt="Nuzhu and Me" class="hero-img">
+
+        <h1>Happy 11 Months, Nuzhu ♡</h1>
+        
+        <div class="subtitle-container">
+            <p>11 months of everything. 1 month until forever.</p>
+            <div class="heart-bounce">💗</div>
+            <button onclick="playMusic()" id="musicBtn" class="music-btn">🎵 Play 'My Love'</button>
+        </div>
+
+        <div class="scroll-arrow">↓</div>
+    </div>
+
+    <div class="timeline-header">
+        <h2>Our Story So Far</h2>
+        <p>(Hover over a card to reveal a hidden memory)</p>
+    </div>
+
+    <div class="timeline">
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 1 🌙</div>
+                        <p><strong>A Leap of Faith.</strong> We started as incredible friends, but my heart knew we were meant for more. Taking that next step felt terrifying because neither of us wanted to risk losing what we had. Love won, you made your move, and we officially became a couple.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Eid Night Plot Twist ✨</h3>
+                        <p>"I was shaking so much while typing that message to you on Eid night! You proposing back to me is hands down the best plot twist of my life."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter right">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 2 📧</div>
+                        <p><strong>A Whole New Language.</strong> We built a world just for us, starting with shafulnuzhu@gmail.com. Out of our first real fight came something beautiful: we left the casual "tui-tor" behind and stepped into the sweet, romantic warmth of "Tumi-tomar."</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Shifting Gears 💌</h3>
+                        <p>"Surviving our first fight and upgrading to 'Tumi' was the real turning point. It was the moment we started building a real, respectful relationship."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 3 🌆</div>
+                        <p><strong>Distance & Growing Pains.</strong> Being in different cities for the longest time wasn't easy, and the physical distance brought arguments. But even through the friction of missing each other, we learned how to grow closer together.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>The Reality Check 🛑</h3>
+                        <p>"'Boyfriend thako, ammu howar try koiro na 0,0' — I still laugh thinking about you calling me out when I was being way too overprotective."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter right">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 4 🎂</div>
+                        <p><strong>The Best Birthday of My Life.</strong> It was the first time anyone had ever truly celebrated my birthday. You were the ultimate planner, making the entire day feel magical, and you looked absolutely stunning.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>In My Pocket Every Day 💼</h3>
+                        <p>"That beautiful wallet still stays in my pocket every day, holding that tiny passport-sized photo of us. You gave me a memory I carry everywhere."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 5 🎮</div>
+                        <p><strong>Our Digital Sanctuary.</strong> We set up our own private corner of the internet with our personal Discord server. It was also the month you bravely attempted to dive into my world by trying out Clash Royale with me.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Banned for Life 😭</h3>
+                        <p>"I know I deserved getting blacklisted after showing zero mercy and defeating you... Please accept my apology, because I miss my favourite player two."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter right">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 6 🚂</div>
+                        <p><strong>Winter Warmth & First Journeys.</strong> We spent cozy nights munching on warm pitha, but the real highlight was our very first joint trip to Abdulpur. Watching the scenery roll by made me realize how beautiful life is traveling together.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Art & Anthems 🎨🎵</h3>
+                        <p>"I still smile thinking about the sketch you drew of me sleeping. Combining that with the custom Suno song 'My Love', this became our most unforgettable milestone."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 7 📸</div>
+                        <p><strong>Surviving the Birthday Camera.</strong> Despite my best intentions, my terrible photography skills caused some legendary angry tears. But we found our peace away from the chaos, sitting together on a quiet campus bench at night.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Saved by the Bench 🎂📸</h3>
+                        <p>"Crouching in front of you on that bench, holding your cake, and completely making up for my camera crimes... that turned into one of my absolute favorite memories."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter right">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 8 📚</div>
+                        <p><strong>Library Dates & Study Crushes.</strong> Semester finals replaced our usual romantic dates with intense study sessions in the library. The exams might not have been our finest work, but trying to survive them together was unmatched.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>My Favorite Study Buddy 0,0</h3>
+                        <p>"Honestly, I spent way more time looking at you and clinging to you than looking at my books. Exam season became my favorite time of the year."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 9 🌙</div>
+                        <p><strong>Ramadan Blessings & Heartfelt Goodbyes.</strong> We lovingly adapted to the holy month. But as soon as Eid arrived, sending you off for the long vacation was one of the hardest things I’ve ever done. The joy of holding you again made it all worth it.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Seheri Calls & Terminal Tears 😢</h3>
+                        <p>"I still cherish those sweet, sleepy moments waking you up right before Seheri. I completely lost it watching you leave, but getting you back was the best feeling in the world."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter right">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 10 🌸</div>
+                        <p><strong>From Sci-Fi to the Shore.</strong> We went to Novo Theatre for motion-detector games and 5D movies. But the soul of the month was in the simple things: sharing plates of biryani and splashing in the shallow waters of the Padma bank.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Wildflowers & Shallow Waters 🌊</h3>
+                        <p>"Walking in the Padma and grabbing those kochu flowers for you... it made me realize how a day can feel beautifully normal and incredibly extra special all at once."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter left">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <div class="chapter-date">Month 11 🌹</div>
+                        <p><strong>Learning, Growing, and Staying.</strong> Here we are. We’ve collected beautiful flowers and had incredibly fun dates. But it’s also been harsh with long fights. Seeing your tears breaks my heart, and I am truly, deeply sorry.</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>My Promise To You 💖</h3>
+                        <p>"I swear to you right here, I am going to try with absolutely everything I have to protect your heart. My goal is to never be the reason you cry ever again."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playMusic() {
+            var music = document.getElementById("bgMusic");
+            var btn = document.getElementById("musicBtn");
+            
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "⏸️ Pause Music";
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵 Play 'My Love'";
+            }
+        }
+    </script>
+</body>
+</html>
